@@ -1,6 +1,6 @@
 name: Autograding Tests
 'on':
-- push
+- workflow_dispatch
 - repository_dispatch
 permissions:
   checks: write
@@ -18,9 +18,9 @@ jobs:
       uses: classroom-resources/autograding-command-grader@v1
       with:
         test-name: Test runner
-        setup-command: ''
-        command: python run_competition && grep composite_score results.json | grep
-          -oP '[0-9.]+' | awk '{printf "%.1f\n", $1 * 100}'
+        setup-command: pip install numpy scipy
+        command: python run_competition.py && grep composite_score results.json |
+          grep -oP '[0-9.]+' | awk '{printf "%.1f\n", $1 * 100}'
         timeout: 10
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
